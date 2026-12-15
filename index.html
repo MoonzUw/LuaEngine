@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LuaEngine</title>
+<meta name="claude:search" content="Site de apresentação da LuaEngine, uma engine de Friday Night Funkin' escrita em Rust. Mostra um vídeo de gameplay da engine rodando, a tecnologia usada, uma galeria de prints e o roadmap de planos futuros. Visual roxo neon com logo de uma lua crescente e a palavra Engine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0420;--bg2:#170833;--ink:#f6efff;--mut:#bba6e4;--l:#ff4fd8;--d:#c44dff;--u:#8f5bff;--r:#ff3d9a;--line:#3a1a6b;--neon:#c44dff}
+h2{text-shadow:0 0 18px rgba(196,77,255,.55)}
+.glow{filter:drop-shadow(0 0 6px #c44dff) drop-shadow(0 0 22px rgba(196,77,255,.7))}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Dela Gothic One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,5vw,46px);margin-bottom:14px}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+p.lead{color:var(--mut);max-width:62ch;margin:0 0 32px}
+.note{font-size:13px;color:var(--mut)}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(13,4,32,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .w{display:flex;align-items:center;gap:20px;height:60px}
+nav b{font-family:"Dela Gothic One";font-size:20px;font-weight:400;margin-right:auto;display:flex;align-items:center;gap:8px}
+nav b svg{width:26px;height:26px}
+nav b i{font-style:normal;color:var(--d)}
+nav a{text-decoration:none;color:var(--mut);font-weight:500;font-size:15px}
+nav a:hover{color:var(--ink)}
+@media(max-width:620px){nav .lk{display:none}}
+</style>
+<nav><div class="w"><b><span class="glow" style="display:flex"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><mask id="mn"><rect width="100" height="100" fill="#fff"/><circle cx="64" cy="38" r="36" fill="#000"/></mask></defs><circle cx="50" cy="50" r="40" fill="#c44dff" mask="url(#mn)"/></svg></span>Lua<i>Engine</i></b><a class="lk" href="#stack">Tecnologia</a><a class="lk" href="#prints">Prints</a><a href="#roadmap">Roadmap</a></div></nav>
+
+<style>
+.hero{padding:48px 0 64px;background:radial-gradient(ellipse at 20% 30%,rgba(196,77,255,.28),transparent 60%),var(--bg2);border-bottom:1px solid var(--neon);box-shadow:0 1px 24px rgba(196,77,255,.4)}
+.logo{display:block;width:min(100%,340px);height:auto}
+.screen{border-color:var(--neon)!important;box-shadow:0 0 30px rgba(196,77,255,.45)!important}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:44px;align-items:center}
+.hero h1{font-size:clamp(44px,8vw,84px)}
+.hero h1 span{display:block;font-size:.42em;color:var(--mut);margin-top:12px;font-family:Rubik;font-weight:700}
+.hero p{color:var(--mut);font-size:17px;max-width:46ch;margin:22px 0 26px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills span{box-shadow:0 0 10px rgba(196,77,255,.35);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.pills span:nth-child(1){border-color:var(--l)}.pills span:nth-child(2){border-color:var(--d)}.pills span:nth-child(3){border-color:var(--u)}.pills span:nth-child(4){border-color:var(--r)}
+.screen{background:#000;border-radius:14px;border:1px solid var(--line);overflow:hidden;box-shadow:0 30px 80px -30px #000}
+.screen video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+#som{font:inherit;color:var(--d);background:none;border:1px solid var(--d);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;margin-left:6px}
+.cap{display:flex;justify-content:space-between;gap:12px;padding:8px 2px 0}
+.credit{font-weight:700}
+@media(max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="hero"><div class="w">
+  <div>
+    <h1><svg class="logo glow" viewBox="0 0 340 300" role="img" aria-label="LuaEngine">
+ <defs><mask id="lm"><rect width="340" height="300" fill="#fff"/><circle cx="208" cy="92" r="84" fill="#000"/></mask>
+ <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0c8ff"/><stop offset=".5" stop-color="#c44dff"/><stop offset="1" stop-color="#7a1fd6"/></linearGradient></defs>
+ <circle cx="170" cy="120" r="96" fill="url(#lg)" mask="url(#lm)"/>
+ <circle cx="246" cy="60" r="5" fill="#fff"/><circle cx="272" cy="118" r="3.5" fill="#f0c8ff"/><circle cx="230" cy="170" r="3" fill="#fff"/>
+ <text x="170" y="282" text-anchor="middle" font-family="Dela Gothic One, Impact, sans-serif" font-size="66" fill="#fff" stroke="#c44dff" stroke-width="2.5" letter-spacing="2">ENGINE</text>
+</svg><span>Friday Night Funkin', reescrito em Rust</span></h1>
+    <p>Uma engine nova para FNF, feita do zero: rápida, nativa e montada para carregar os assets oficiais do jogo do jeito que eles vêm.</p>
+    <div class="pills"><span>Rust 2024</span><span>macroquad</span><span>kira</span><span>quick-xml</span></div>
+  </div>
+  <div>
+    <div class="screen"><video id="vid" src="gameplay.mp4" poster="poster.jpg" autoplay muted loop playsinline controls preload="metadata"></video></div>
+    <div class="cap"><span class="note">A LuaEngine rodando de verdade · <button id="som" type="button">Ativar som</button></span><span class="note credit">by moonzuw</span></div>
+  </div>
+</div></header>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card h3{font-size:21px;margin-bottom:8px}
+.card p{margin:0;color:var(--mut)}
+.card .k{display:inline-block;font-weight:700;font-size:14px;margin-bottom:10px}
+</style>
+<section id="stack"><div class="w">
+  <h2>Feita em Rust, peça por peça</h2>
+  <p class="lead">Nada de Haxe nem Flixel: cada parte da engine é uma escolha própria, com bibliotecas leves que deixam o controle na mão de quem programa.</p>
+  <div class="grid" id="stackGrid"></div>
+</div></section>
+
+<style>
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.slot{aspect-ratio:16/9;border:2px dashed var(--line);border-radius:14px;display:grid;place-items:center;text-align:center;color:var(--mut);padding:16px;position:relative;overflow:hidden;background:var(--bg2);cursor:pointer}
+.slot:hover,.slot:focus-within{border-color:var(--d)}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slot input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.slot b{display:block;color:var(--ink);font-size:16px}
+.slot.has{border-style:solid}
+</style>
+<section id="prints" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="w">
+  <h2>O jogo rodando</h2>
+  <p class="lead">Toque num quadro para colocar um print da engine. As imagens ficam só no seu navegador.</p>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<style>
+.road{display:grid;gap:14px}
+.ph{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:22px;border-radius:14px;background:var(--bg2);border:1px solid var(--line)}
+.ph .st{font-weight:700;font-size:14px}
+.ph h3{font-size:22px;margin-bottom:10px}
+.ph ul{margin:0;padding-left:18px;color:var(--mut)}
+.ph li{margin:3px 0}
+.bar{height:8px;border-radius:9px;background:var(--line);margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%}
+@media(max-width:620px){.ph{grid-template-columns:minmax(0,1fr);gap:8px}}
+</style>
+<section id="roadmap"><div class="w">
+  <h2>O que vem por aí</h2>
+  <p class="lead">Do motor básico até mods em Lua: o caminho planejado para a engine.</p>
+  <div class="road" id="road"></div>
+  <p class="note" style="margin-top:14px">Roadmap em rascunho: fases e porcentagens são exemplo, ajuste conforme o andamento real.</p>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--mut);font-size:14px}
+footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer b{color:var(--ink);font-family:"Dela Gothic One";font-weight:400}
+</style>
+<footer><div class="w"><span><b>LuaEngine</b> · by moonzuw</span><span>Projeto de fã. Friday Night Funkin' pertence aos seus criadores.</span></div></footer>
+
+<script>
+{
+const C=['--l','--d','--u','--r'].map(v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim());
+
+const stack=[
+ ['Rust 2024','Linguagem','Segurança de memória e desempenho nativo, sem garbage collector travando o ritmo.',0],
+ ['macroquad 0.4','Gráficos e janela','Renderização, input e loop do jogo, multiplataforma e simples de usar.',1],
+ ['kira 0.12','Áudio','Tocar as músicas em OGG com tempo preciso, base para sincronizar as notas.',2],
+ ['quick-xml','Atlas e dados','Leitura dos XML de spritesheet dos assets oficiais do FNF.',3],
+ ['serde + serde_json','Charts','Carregar charts e metadados das músicas direto dos arquivos JSON.',0],
+ ['Assets oficiais','funkin.assets v0.8','A engine lê os arquivos reais do jogo, sem conversão manual.',1]];
+document.getElementById('stackGrid').innerHTML=stack.map(s=>`<div class="card" style="border-top:3px solid ${C[s[3]]}"><span class="k" style="color:${C[s[3]]}">${s[1]}</span><h3>${s[0]}</h3><p>${s[2]}</p></div>`).join('');
+
+const slots=['Intro "by moonzuw"','Menu principal','Gameplay','Fim da música'],fixed=['intro.jpg','menu.jpg','poster.jpg',''];
+const gal=document.getElementById('gal');
+gal.innerHTML=slots.map((s,i)=>fixed[i]?`<figure class="slot has" style="margin:0;cursor:default"><img src="${fixed[i]}" alt="LuaEngine: ${s}"></figure>`:`<label class="slot" id="slot${i}"><span><b>${s}</b>Toque para adicionar o print</span><input type="file" accept="image/*" aria-label="Print: ${s}"></label>`).join('');
+gal.querySelectorAll('input').forEach(inp=>inp.addEventListener('change',()=>{
+  const f=inp.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{const l=inp.parentElement;let im=l.querySelector('img');if(!im){im=document.createElement('img');l.prepend(im)}im.src=r.result;im.alt='Print da LuaEngine';l.classList.add('has');
+    try{localStorage.setItem('le-'+l.id,r.result)}catch(e){}};
+  r.readAsDataURL(f);
+}));
+slots.forEach((s,i)=>{if(fixed[i])return;try{const v=localStorage.getItem('le-slot'+i);if(v){const l=document.getElementById('slot'+i);const im=document.createElement('img');im.src=v;im.alt='Print da LuaEngine';l.prepend(im);l.classList.add('has')}}catch(e){}});
+
+const road=[
+ ['Feito','Gameplay funcionando',100,2,['Assets oficiais v0.8 carregando: personagens, stage e setas','Chart JSON sincronizado com a música OGG','Ratings (Sick, Good, Bad), score, misses, accuracy e barra de vida','Story mode da Semana 1 e overlay de debug']],
+ ['Em andamento','Polir o jogo',60,1,['Menus completos e freeplay','Mais semanas e personagens','Ajustes de input e timing']],
+ ['Próximo','Ferramentas',20,0,['Editor de charts','Opções e configurações','Builds para mais plataformas']],
+ ['Futuro','Lua no LuaEngine',0,3,['Scripts em Lua para mods e eventos','Suporte a mods sem recompilar','Stages e personagens customizados']]];
+document.getElementById('road').innerHTML=road.map(r=>`<div class="ph"><div><div class="st" style="color:${C[r[3]]}">${r[0]}</div><div class="bar"><i style="width:${r[2]}%;background:${C[r[3]]}"></i></div></div><div><h3>${r[1]}</h3><ul>${r[4].map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('');
+
+const v=document.getElementById('vid'),sb=document.getElementById('som');
+sb.addEventListener('click',()=>{v.muted=!v.muted;sb.textContent=v.muted?'Ativar som':'Tirar som';v.play().catch(()=>{})});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}
+}
+</script>
+</body>
+</html>
