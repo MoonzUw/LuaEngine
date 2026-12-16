@@ -2,7 +2,7 @@
 
 Engine de **Friday Night Funkin'** escrita em **Rust**, by moonzuw.
 
-- Site: https://moonzuw.github.io/LuaEngine/
+- Site: https://moonzuw.github.io/MoonLua-Engine/
 - Apoie: https://ko-fi.com/moonzuw
 
 ## Tecnologia
