@@ -1,4 +1,4 @@
-# LuaEngine
+# MoonLua Engine
 
 Engine de **Friday Night Funkin'** escrita em **Rust**, by moonzuw.
 
